@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLOWER SHOP — Premium Onlayn Gullar Do‘koni</title>
+  <meta name="description" content="Har bir gulda alohida bir hikoya bor. Premium gullar, o‘z buketingizni yaratish va tezkor yetkazib berish xizmati." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="FLOWER SHOP bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span class="brand-text">FLOWER SHOP</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Asosiy menyu">
+        <a href="#hero" class="nav-link active">Bosh sahifa</a>
+        <a href="#catalog" class="nav-link">Gullar</a>
+        <a href="#categories" class="nav-link">Kategoriyalar</a>
+        <a href="#custom-bouquet" class="nav-link">O‘z buketingni yarat</a>
+        <a href="#about" class="nav-link">Biz haqimizda</a>
+        <a href="#contact" class="nav-link">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" title="Qidiruv" aria-label="Qidiruvni ochish">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn badge-btn" id="openFavoritesBtn" title="Sevimlilar" aria-label="Sevimlilar ro‘yxatini ochish">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="badge" id="favoritesCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn badge-btn" id="openCartBtn" title="Savat" aria-label="Savatni ochish">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Yorug‘ / Tungi rejim" aria-label="Mavzuni almashtirish">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <button type="button" class="btn btn-outline btn-sm admin-trigger" id="openAdminBtn">Admin</button>
+
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Mobil menyuni ochish" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar Drawer -->
+    <div class="search-drawer" id="searchDrawer">
+      <div class="container search-drawer-inner">
+        <input type="search" id="quickSearchInput" class="input" placeholder="Gul yoki buket nomini yozing (masalan: Pion, Atirgul, Orxideya)..." autocomplete="off" />
+        <button type="button" class="btn btn-primary btn-sm" id="applyQuickSearchBtn">Izlash</button>
+        <button type="button" class="icon-btn" id="closeSearchBtn" aria-label="Qidiruvni yopish">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero reveal" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">✦ Nafis Floristika Studiyasi</span>
+          <h1 class="hero-title">Har bir gulda alohida bir hikoya bor</h1>
+          <p class="hero-subtitle">Sevimli insonlaringizga eng go‘zal gullarni sovg‘a qiling.</p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary">Gullarni ko‘rish</a>
+            <a href="#custom-bouquet" class="btn btn-secondary">Buket yaratish</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>40+</strong>
+              <span>Noyob gul va buket</span>
+            </div>
+            <div>
+              <strong>60 daq</strong>
+              <span>Ehtiyotkor yetkazish</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Yangi uzilgan sifat</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img
+              src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcStwIdBQwdqVzdQ9CsamwaLYTE_JvH2sXLm8UypsFiMa6P-4TdowCeU_-B21FE76xcX4t-CoPNikofkQyQ"
+              alt="Pastel rangdagi hashamatli gul buketi"
+              class="hero-img"
+              data-fallback="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRTVi7JmKLPWBf2wR7CeaWVg6gjvzMnU8hnzMyL6RZMg3YzdRWnuz34RoNUey09Ludz2xF8tCwBoUHBiIU"
+            />
+            <div class="hero-floating-card">
+              <span class="dot"></span>
+              <span>Bugun ertalab keltirilgan yangi partiya</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories & Curated Collections -->
+    <section class="section reveal" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Kategoriyalar</span>
+          <h2>Har bir kayfiyat va lahzaga mos gullar</h2>
+          <p>8 ta asosiy yo‘nalishda saralangan premium kompozitsiyalar bilan tanishing.</p>
+        </div>
+
+        <div class="category-grid" id="categoryGrid"></div>
+
+        <!-- Curated Highlights: Best Sellers, Special Offers, Holiday Bouquets -->
+        <div class="curated-tabs-wrapper">
+          <div class="curated-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-curated="bestsellers">Eng ko‘p sotilgan gullar</button>
+            <button type="button" class="tab-btn" data-curated="offers">Maxsus takliflar</button>
+            <button type="button" class="tab-btn" data-curated="holiday">Bayram uchun buketlar</button>
+          </div>
+          <div class="curated-grid" id="curatedGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Flower Catalog & Filtering -->
+    <section class="section section-alt reveal" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Gullar Katalogi</span>
+          <h2>Barcha gullar va mualliflik buketlari</h2>
+          <p>40 xil tanlov orasidan o‘zingizga yoqqanini qidiring, filtrlash va saralash orqali toping.</p>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-row">
+            <div class="filter-group grow">
+              <label for="catalogSearch">Nomi bo‘yicha qidirish</label>
+              <input type="text" id="catalogSearch" class="input" placeholder="Masalan: Pion, Atirgul, Liliya..." />
+            </div>
+
+            <div class="filter-group">
+              <label for="categoryFilter">Kategoriya</label>
+              <select id="categoryFilter" class="select">
+                <option value="all">Barcha kategoriyalar</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sortFilter">Saralash</label>
+              <select id="sortFilter" class="select">
+                <option value="popular">Eng mashhur mahsulotlar</option>
+                <option value="price-asc">Eng arzonidan qimmatiga</option>
+                <option value="price-desc">Eng qimmatidan arzoniga</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row price-row">
+            <div class="filter-group grow">
+              <label for="maxPriceRange">
+                Maksimal narx: <strong id="maxPriceLabel">1 500 000 so‘m</strong>
+              </label>
+              <input type="range" id="maxPriceRange" min="80000" max="1500000" step="10000" value="1500000" class="range-input" />
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">Filtrlarni tozalash</button>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalogCountText">40 ta mahsulot ko‘rsatilmoqda</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Custom Bouquet Builder -->
+    <section class="section reveal" id="custom-bouquet">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Maxsus Imkoniyat</span>
+          <h2>O‘z buketingni yarat</h2>
+          <p>Gul turi, soni, rang, qog‘oz, lenta va tabriknomani tanlang — buket ko‘rinishi va narxi darhol yangilanadi.</p>
+        </div>
+
+        <div class="builder-grid">
+          <form class="builder-controls card-surface" id="customBouquetForm">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="bouquetFlowerType">Gul turini tanlang</label>
+                <select id="bouquetFlowerType" class="select">
+                  <option value="Atirgul" data-price="32000">Atirgul (32 000 so‘m / dona)</option>
+                  <option value="Pion" data-price="48000">Pion (48 000 so‘m / dona)</option>
+                  <option value="Lola" data-price="22000">Lola (22 000 so‘m / dona)</option>
+                  <option value="Liliya" data-price="36000">Liliya (36 000 so‘m / dona)</option>
+                  <option value="Orxideya" data-price="55000">Orxideya (55 000 so‘m / dona)</option>
+                  <option value="Romashka" data-price="18000">Romashka (18 000 so‘m / dona)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="bouquetCount">Gullar soni: <strong id="bouquetCountLabel">15 dona</strong></label>
+                <input type="range" id="bouquetCount" min="5" max="51" step="2" value="15" class="range-input" />
+              </div>
+
+              <div class="form-field">
+                <label for="bouquetColor">Rangini tanlang</label>
+                <select id="bouquetColor" class="select">
+                  <option value="Pastel pushti">Pastel pushti</option>
+                  <option value="Oq va krem">Oq va krem</option>
+                  <option value="Klassik qizil">Klassik qizil</option>
+                  <option value="Lavanda va binafsha">Lavanda va binafsha</option>
+                  <option value="Shaftoli rang">Shaftoli rang</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="bouquetWrap">O‘rash qog‘ozini tanlang</label>
+                <select id="bouquetWrap" class="select">
+                  <option value="Koreys mato qog‘ozi" data-price="25000">Koreys mato qog‘ozi (+25 000 so‘m)</option>
+                  <option value="Kraft & Krem qog‘oz" data-price="20000">Kraft &amp; Krem qog‘oz (+20 000 so‘m)</option>
+                  <option value="Shaffof organza" data-price="30000">Shaffof organza (+30 000 so‘m)</option>
+                  <option value="Baxmal quti" data-price="65000">Baxmal sovg‘a qutisi (+65 000 so‘m)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="bouquetRibbon">Lenta rangini tanlang</label>
+                <select id="bouquetRibbon" class="select">
+                  <option value="Ipak pushti lenta" data-price="10000">Ipak pushti lenta (+10 000 so‘m)</option>
+                  <option value="Zaytun yashil lenta" data-price="10000">Zaytun yashil lenta (+10 000 so‘m)</option>
+                  <option value="Krem atlas lenta" data-price="12000">Krem atlas lenta (+12 000 so‘m)</option>
+                  <option value="Bordo baxmal lenta" data-price="15000">Bordo baxmal lenta (+15 000 so‘m)</option>
+                </select>
+              </div>
+
+              <div class="form-field full-span">
+                <label for="bouquetNote">Tabriknoma matni</label>
+                <textarea id="bouquetNote" class="textarea" rows="2" maxlength="180" placeholder="Masalan: Tug‘ilgan kuningiz bilan! Har kuningiz quvonchga to‘lsin."></textarea>
+              </div>
+            </div>
+
+            <div class="builder-footer">
+              <div>
+                <span class="muted">Umumiy narx:</span>
+                <strong class="total-price" id="customBouquetPrice">0 so‘m</strong>
+              </div>
+              <button type="submit" class="btn btn-primary" id="addCustomBouquetBtn">Savatga qo‘shish</button>
+            </div>
+          </form>
+
+          <!-- Live Bouquet Preview -->
+          <aside class="builder-preview card-surface" aria-label="Tayyor buket ko‘rinishi">
+            <div class="preview-visual">
+              <img
+                id="bouquetPreviewImg"
+                src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRTVi7JmKLPWBf2wR7CeaWVg6gjvzMnU8hnzMyL6RZMg3YzdRWnuz34RoNUey09Ludz2xF8tCwBoUHBiIU"
+                alt="Yaratilayotgan buket ko‘rinishi"
+                data-fallback="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcStwIdBQwdqVzdQ9CsamwaLYTE_JvH2sXLm8UypsFiMa6P-4TdowCeU_-B21FE76xcX4t-CoPNikofkQyQ"
+              />
+              <span class="preview-pill" id="previewColorBadge">Pastel pushti</span>
+            </div>
+            <div class="preview-details">
+              <h3 id="previewTitle">15 dona Atirgul buketi</h3>
+              <ul class="preview-specs">
+                <li><span>Rang:</span> <strong id="previewColorText">Pastel pushti</strong></li>
+                <li><span>Qog‘oz:</span> <strong id="previewWrapText">Koreys mato qog‘ozi</strong></li>
+                <li><span>Lenta:</span> <strong id="previewRibbonText">Ipak pushti lenta</strong></li>
+              </ul>
+              <blockquote class="preview-note" id="previewNoteBox">
+                “Tabriknoma matni shu yerda ko‘rinadi.”
+              </blockquote>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Section -->
+    <section class="section section-alt reveal" id="delivery">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Yetkazib Berish</span>
+          <h2>Eshikdan eshikkacha ehtiyotkor yetkazish</h2>
+          <p>Manzil, sana va vaqtni kiriting — yetkazib berish narxini darhol hisoblab ko‘ring.</p>
+        </div>
+
+        <div class="delivery-grid">
+          <div class="card-surface delivery-calc">
+            <h3>Yetkazib berish kalkulyatori</h3>
+            <div class="form-field">
+              <label for="deliveryAddressInput">Yetkazib berish manzili</label>
+              <input type="text" id="deliveryAddressInput" class="input" placeholder="Masalan: Toshkent sh., Yunusobod t., 4-mavze..." />
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="deliveryZoneSelect">Hudud / Zona</label>
+                <select id="deliveryZoneSelect" class="select">
+                  <option value="25000">Markaziy tumanlar (25 000 so‘m)</option>
+                  <option value="35000">Chekka tumanlar (35 000 so‘m)</option>
+                  <option value="55000">Shahar atrofi / Viloyat (55 000 so‘m)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="deliveryDateCalc">Sana</label>
+                <input type="date" id="deliveryDateCalc" class="input" />
+              </div>
+              <div class="form-field full-span">
+                <label for="deliveryTimeCalc">Vaqt oralig‘i</label>
+                <select id="deliveryTimeCalc" class="select">
+                  <option value="09:00 - 12:00">09:00 - 12:00</option>
+                  <option value="12:00 - 15:00">12:00 - 15:00</option>
+                  <option value="15:00 - 18:00">15:00 - 18:00</option>
+                  <option value="18:00 - 21:00">18:00 - 21:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="delivery-result" id="deliveryCalcResult">
+              <span>Hisoblangan yetkazib berish narxi:</span>
+              <strong id="deliveryFeeDisplay">25 000 so‘m</strong>
+            </div>
+          </div>
+
+          <div class="card-surface delivery-info">
+            <h3>Bepul yetkazib berish shartlari</h3>
+            <ul class="check-list">
+              <li><strong>500 000 so‘m</strong> va undan yuqori buyurtmalarga shahar ichida yetkazib berish <strong>BEPUL</strong>.</li>
+              <li>Har bir buket maxsus namlik saqlovchi kapsula va himoya qobig‘ida tashiladi.</li>
+              <li>Buyurtma yuborilishidan oldin sizga tayyor buket fotosurati yuboriladi (demo).</li>
+              <li>Kuryerlarimiz 09:00 dan 22:00 gacha har kuni xizmat ko‘rsatadi.</li>
+            </ul>
+            <button type="button" class="btn btn-secondary" id="applyDeliveryToCheckoutBtn">Checkoutga o‘tish</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="section reveal" id="checkout">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Buyurtma Berish</span>
+          <h2>Buyurtmani rasmiylashtirish</h2>
+          <p>Ma’lumotlarni to‘ldiring va buyurtmangizni bir necha soniyada tasdiqlang.</p>
+        </div>
+
+        <div class="checkout-grid">
+          <form class="card-surface checkout-form" id="checkoutForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="customerName">Ism va familiya *</label>
+                <input type="text" id="customerName" class="input" placeholder="Masalan: Madina Karimova" required />
+              </div>
+
+              <div class="form-field">
+                <label for="customerPhone">Telefon raqami *</label>
+                <input type="tel" id="customerPhone" class="input" placeholder="+998 90 123 45 67" required />
+              </div>
+
+              <div class="form-field full-span">
+                <label for="customerAddress">Yetkazib berish manzili *</label>
+                <input type="text" id="customerAddress" class="input" placeholder="Ko‘cha, uy, kvartira yoki mo‘ljal" required />
+              </div>
+
+              <div class="form-field">
+                <label for="checkoutDate">Yetkazib berish sanasi *</label>
+                <input type="date" id="checkoutDate" class="input" required />
+              </div>
+
+              <div class="form-field">
+                <label for="checkoutTime">Yetkazib berish vaqti *</label>
+                <select id="checkoutTime" class="select" required>
+                  <option value="09:00 - 12:00">09:00 - 12:00</option>
+                  <option value="12:00 - 15:00">12:00 - 15:00</option>
+                  <option value="15:00 - 18:00">15:00 - 18:00</option>
+                  <option value="18:00 - 21:00">18:00 - 21:00</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="orderType">Buyurtma turi</label>
+                <select id="orderType" class="select">
+                  <option value="Sovg‘a (surpriz)">Sovg‘a (surpriz)</option>
+                  <option value="Shaxsiy buyurtma">Shaxsiy buyurtma</option>
+                  <option value="Tadbir / To‘y">Tadbir / To‘y</option>
+                  <option value="Korporativ">Korporativ</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="paymentMethod">To‘lov turi</label>
+                <select id="paymentMethod" class="select">
+                  <option value="Naqd pul">Naqd pul</option>
+                  <option value="Karta orqali (demo)">Karta orqali (demo)</option>
+                </select>
+              </div>
+
+              <div class="form-field full-span">
+                <label for="orderNotes">Qo‘shimcha izoh</label>
+                <textarea id="orderNotes" class="textarea" rows="2" placeholder="Qo‘ng‘iroq qilish tartibi, tabrik yoki maxsus iltimoslar..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-error" id="checkoutError" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Buyurtmani tasdiqlash</button>
+          </form>
+
+          <aside class="card-surface checkout-summary">
+            <h3>Buyurtma xulosasi</h3>
+            <div id="checkoutItemsList" class="summary-items"></div>
+            <div class="summary-lines">
+              <div class="summary-line">
+                <span>Mahsulotlar summasi:</span>
+                <strong id="summarySubtotal">0 so‘m</strong>
+              </div>
+              <div class="summary-line">
+                <span>Yetkazib berish (500 000 so‘mdan tekin):</span>
+                <strong id="summaryDelivery">25 000 so‘m</strong>
+              </div>
+              <div class="summary-line total">
+                <span>Jami to‘lov:</span>
+                <strong id="summaryTotal">0 so‘m</strong>
+              </div>
+            </div>
+            <div id="orderSuccessBanner" class="order-success hidden"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section reveal" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Mijozlar Fikrlari</span>
+          <h2>Bizga ishongan mijozlar taassurotlari</h2>
+        </div>
+        <div class="testimonials-grid">
+          <article class="card-surface testimonial-card">
+            <p>“Pion buketi kutilganidan ham chiroyli chiqdi. Gullar yangi, ifori ajoyib, kuryer esa aytilgan vaqtda yetkazib berdi.”</p>
+            <div class="testimonial-author">
+              <strong>Aziza Rustamova</strong>
+              <span>★★★★★ · Toshkent</span>
+            </div>
+          </article>
+          <article class="card-surface testimonial-card">
+            <p>“O‘z buketingni yaratish bo‘limi juda qulay ekan. Qog‘oz va lenta rangini tanlab, onamga ajoyib sovg‘a tayyorladim.”</p>
+            <div class="testimonial-author">
+              <strong>Jasurbek Olimov</strong>
+              <span>★★★★★ · Samarqand</span>
+            </div>
+          </article>
+          <article class="card-surface testimonial-card">
+            <p>“Har safar bayramlarda shu yerdan buyurtma beraman. Narxlar shaffof, sifat esa doim barqaror yuqori darajada.”</p>
+            <div class="testimonial-author">
+              <strong>Dilnoza Xalilova</strong>
+              <span>★★★★★ · Buxoro</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Contact -->
+    <section class="section section-alt reveal" id="about">
+      <div class="container about-contact-grid">
+        <div class="card-surface about-box">
+          <span class="eyebrow">Biz Haqimizda</span>
+          <h2>His-tuyg‘ularni nafis shaklda yetkazamiz</h2>
+          <p>
+            <strong>FLOWER SHOP</strong> — har bir guldastani alohida san’at asari sifatida yaratadigan zamonaviy floristika studiyasi. Biz eng saralangan atirgul, pion, lola, liliya, orxideya va romashkalarni bevosita ishonchli yetkazib beruvchilardan qabul qilamiz.
+          </p>
+          <p>
+            Maqsadimiz — oddiy sovg‘ani unutilmas xotiraga aylantirish, har bir rang va tafsilot uyg‘unligi orqali sizning mehringizni yaqinlaringizga yetkazishdir.
+          </p>
+        </div>
+
+        <div class="card-surface contact-box" id="contact">
+          <span class="eyebrow">Aloqa Ma’lumotlari</span>
+          <h2>Biz bilan bog‘laning</h2>
+          <ul class="contact-list">
+            <li><strong>Manzil:</strong> Amir Temur shoh ko‘chasi, 108-uy, Toshkent</li>
+            <li><strong>Telefon:</strong> +998 71 200 45 67</li>
+            <li><strong>Email:</strong> hello@flowershop.uz</li>
+            <li><strong>Ish vaqti:</strong> Har kuni 09:00 – 22:00</li>
+          </ul>
+          <form class="contact-mini-form" id="contactForm">
+            <input type="text" id="contactName" class="input" placeholder="Ismingiz" required />
+            <input type="text" id="contactMessage" class="input" placeholder="Xabaringizni yozing..." required />
+            <button type="submit" class="btn btn-primary btn-sm">Xabar yuborish</button>
+            <span class="muted small-msg" id="contactStatus"></span>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section reveal" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">FAQ</span>
+          <h2>Ko‘p beriladigan savollar</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item card-surface">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Gullar qanchalik yangi va qanday sharoitda saqlanadi?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Gullarimiz maxsus sovutkichli kameralarda optimal harorat va namlikda saqlanadi hamda buyurtma berilgach, yangi holatda yig‘iladi.</p>
+            </div>
+          </div>
+
+          <div class="faq-item card-surface">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Qanday hollarda yetkazib berish bepul bo‘ladi?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Buyurtma summasi 500 000 so‘m va undan oshganda standart hudud bo‘yicha yetkazib berish bepul hisoblanadi.</p>
+            </div>
+          </div>
+
+          <div class="faq-item card-surface">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>O‘z buketimni yaratishda gul soni va dizaynni o‘zgartira olamanmi?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Ha, “O‘z buketingni yarat” bo‘limida gul turini, sonini, rangini, o‘rash qog‘ozini, lentani va tabriknoma matnini erkin tanlashingiz mumkin.</p>
+            </div>
+          </div>
+
+          <div class="faq-item card-surface">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Buyurtma va savat ma’lumotlari qayerda saqlanadi?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Ushbu loyiha brauzeringizdagi LocalStorage xotirasidan foydalanadi: savat, sevimlilar, mahsulotlar va buyurtmalar sahifa yangilanganda ham saqlanib qoladi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section section-alt reveal" id="newsletter">
+      <div class="container newsletter-box card-surface">
+        <div>
+          <span class="eyebrow">Yangiliklar va Aksiya</span>
+          <h2>Maxsus takliflar va yangi mavsumiy gullardan birinchi bo‘lib xabardor bo‘ling</h2>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" class="input" placeholder="Email manzilingizni kiriting" required />
+          <button type="submit" class="btn btn-primary">Obuna bo‘lish</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-text">FLOWER SHOP</strong>
+        <p class="muted">Har bir gulda alohida bir hikoya bor.</p>
+      </div>
+      <p class="muted">© <span id="yearSpan">2026</span> FLOWER SHOP. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <!-- Product Details Modal -->
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Modalni yopish">✕</button>
+      <div class="product-modal-grid">
+        <div class="product-modal-img-wrap">
+          <img id="modalImg" src="" alt="" data-fallback="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcStwIdBQwdqVzdQ9CsamwaLYTE_JvH2sXLm8UypsFiMa6P-4TdowCeU_-B21FE76xcX4t-CoPNikofkQyQ" />
+        </div>
+        <div class="product-modal-body">
+          <span class="pill" id="modalCategory">Kategoriya</span>
+          <h3 id="modalTitle">Gul nomi</h3>
+          <div class="modal-price-row">
+            <strong id="modalPrice" class="price-highlight">0 so‘m</strong>
+            <span id="modalRating" class="rating-text">★ 4.9</span>
+          </div>
+          <p id="modalDescription" class="modal-desc"></p>
+          <ul class="modal-meta-list">
+            <li><strong>Tarkibi:</strong> <span id="modalComposition"></span></li>
+            <li><strong>Gul soni:</strong> <span id="modalStemCount"></span></li>
+            <li><strong>Yetkazib berish:</strong> <span id="modalDeliveryInfo"></span></li>
+          </ul>
+          <div class="modal-actions">
+            <div class="qty-control">
+              <button type="button" id="modalQtyMinus" aria-label="Miqdorni kamaytirish">−</button>
+              <span id="modalQtyValue">1</span>
+              <button type="button" id="modalQtyPlus" aria-label="Miqdorni oshirish">+</button>
+            </div>
+            <button type="button" class="btn btn-primary grow" id="modalAddToCartBtn">Savatga qo‘shish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer / Modal -->
+  <div class="drawer-backdrop hidden" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Savat">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Savat</h3>
+        <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Savatni yopish">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-footer" id="cartFooter">
+        <div class="summary-line">
+          <span>Jami summa:</span>
+          <strong id="cartSubtotal">0 so‘m</strong>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="goToCheckoutBtn">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Modal -->
+  <div class="modal-backdrop hidden" id="favoritesModal" role="dialog" aria-modal="true" aria-label="Sevimlilar">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" id="closeFavoritesModal" aria-label="Sevimlilar oynasini yopish">✕</button>
+      <h3>Sevimli gullar</h3>
+      <p class="muted">Saqlab qo‘ygan gullaringiz shu yerda ko‘rinadi.</p>
+      <div id="favoritesListContainer" class="favorites-list"></div>
+    </div>
+  </div>
+
+  <!-- Admin Demo Modal -->
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-label="Admin Panel">
+    <div class="modal-dialog modal-xl">
+      <button type="button" class="modal-close" id="closeAdminModal" aria-label="Admin oynasini yopish">✕</button>
+      <h3>FLOWER SHOP — Demo Admin Panel</h3>
+
+      <div id="adminLoginView" class="admin-login-box">
+        <p class="muted">Kirish ma’lumotlari: <code>admin</code> / <code>admin123</code></p>
+        <form id="adminLoginForm" class="admin-login-form">
+          <input type="text" id="adminUsername" class="input" placeholder="Username" required />
+          <input type="password" id="adminPassword" class="input" placeholder="Password" required />
+          <button type="submit" class="btn btn-primary">Kirish</button>
+        </form>
+        <div class="form-error" id="adminLoginError"></div>
+      </div>
+
+      <div id="adminDashboardView" class="hidden">
+        <div class="admin-topbar">
+          <div class="curated-tabs">
+            <button type="button" class="tab-btn active" data-admin-tab="products">Mahsulotlar</button>
+            <button type="button" class="tab-btn" data-admin-tab="orders">Buyurtmalar</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="adminLogoutBtn">Chiqish</button>
+        </div>
+
+        <!-- Admin Products Tab -->
+        <div id="adminProductsTab">
+          <form class="card-surface admin-product-form" id="adminProductForm">
+            <h4 id="adminFormTitle">Yangi mahsulot qo‘shish</h4>
+            <input type="hidden" id="editProductId" />
+            <div class="form-grid">
+              <input type="text" id="admProdName" class="input" placeholder="Mahsulot nomi" required />
+              <select id="admProdCategory" class="select"></select>
+              <input type="number" id="admProdPrice" class="input" placeholder="Narxi (so‘m)" min="10000" step="1000" required />
+              <input type="number" id="admProdStems" class="input" placeholder="Gul soni" min="1" max="200" value="15" required />
+              <input type="url" id="admProdImage" class="input" placeholder="Rasm URL manzili" required />
+              <input type="text" id="admProdComposition" class="input" placeholder="Tarkibi (masalan: 15 atirgul, evkalipt)" required />
+              <input type="text" id="admProdDesc" class="input full-span" placeholder="Qisqa va to‘liq tavsifi" required />
+            </div>
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-primary btn-sm" id="saveAdminProductBtn">Saqlash</button>
+              <button type="button" class="btn btn-outline btn-sm" id="cancelEditProductBtn">Bekor qilish</button>
+            </div>
+          </form>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Nomi</th>
+                  <th>Kategoriya</th>
+                  <th>Narxi</th>
+                  <th>Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Orders Tab -->
+        <div id="adminOrdersTab" class="hidden">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Mijoz</th>
+                  <th>Telefon</th>
+                  <th>Jami</th>
+                  <th>Holat</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
